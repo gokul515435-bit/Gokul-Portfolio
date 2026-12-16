@@ -492,5 +492,18 @@
     "audio": true,
     "source": "video",
     "duplicates": []
+  },
+  {
+    "slug": "coffee-cup",
+    "name": "Coffe Cup -Deliver.mp4",
+    "categories": [
+      "Explainer"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "duration": 36.9,
+    "audio": true,
+    "source": "video",
+    "duplicates": []
   }
 ]
