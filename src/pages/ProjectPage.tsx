@@ -95,6 +95,19 @@ export function ProjectPage() {
           </section>
         )}
 
+        {!!project.behindTheScenes?.length && (
+          <section className="block block--bts" aria-labelledby="bts-title">
+            <h2 className="label" id="bts-title">
+              Behind the scenes
+            </h2>
+            <WorkGrid
+              fullFrom={1.1}
+              entries={project.behindTheScenes.map((m) => ({ id: m.id, media: m, title: m.caption, autoInView: true }))}
+              label={`${project.title} behind the scenes`}
+            />
+          </section>
+        )}
+
         <Link to={`/work/${next.slug}`} className="next">
           <span className="label">Next project</span>
           <span className="next__title">{next.title}</span>

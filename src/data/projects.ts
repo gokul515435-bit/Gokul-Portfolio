@@ -18,6 +18,12 @@ const M = (slug: string, file: string) => `/media/${slug}/${file}`;
 const FILM_BASE = (import.meta.env.VITE_FILM_BASE as string | undefined)?.replace(/\/$/, '') || '/media';
 const FILM = (slug: string) => `${FILM_BASE}/${slug}/full.mp4`;
 
+/** Silent behind-the-scenes loop: /public/media/<slug>/bts-<n>.mp4 + bts-<n>.jpg */
+function bts(slug: string, n: number, caption: string, alt: string): PortfolioMedia {
+  const src = M(slug, `bts-${n}.mp4`);
+  return { id: `${slug}-bts-${n}`, type: 'video', src, preview: src, poster: M(slug, `bts-${n}.jpg`), width: 1920, height: 1080, caption, alt };
+}
+
 function project(
   order: number,
   slug: string,
@@ -68,6 +74,11 @@ export const projects: Project[] = [
     featured: true,
     description: 'Episode one of Small Fixes, a short data explainer on coffee-cup waste. Black-and-white cut-outs, bold type and charts built from stacked cups lead from the billions thrown away each year to a simple deposit, return, wash and reuse loop.',
     deliverables: ['Data explainer (16:9)', '0:37'],
+    behindTheScenes: [
+      bts('coffee-cup', 1, 'Opening title', 'Working view of the opening title, with layer handles and guides around the cups and text'),
+      bts('coffee-cup', 2, 'Cups around the Earth', 'Working view of the globe scene, with 3D axes on every cup in the ring'),
+      bts('coffee-cup', 3, 'Coffee has to come back', 'Working view of cups dropping into a box, with their layer outlines visible inside it'),
+    ],
   }, 'hero'),
   project(16, 'ai-episode-1', 'Air India — Episode 1', 'Why happy customers come back', ['Explainer'], 1920, 1080, true, {
     description: 'The first film in an animated explainer series on customer experience at Air India. A friendly host introduces Net Promoter Score and why every touchpoint, from booking to baggage, shapes loyalty.',

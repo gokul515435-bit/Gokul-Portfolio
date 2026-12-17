@@ -9,6 +9,8 @@ export type GridEntry = {
   title?: string;
   subtitle?: string;
   placeholder?: boolean;
+  /** Play while on screen on every device, instead of on hover. */
+  autoInView?: boolean;
 };
 
 /** Two-column grid; spans and frames come from each item's native ratio (see lib/work-layout.ts). */

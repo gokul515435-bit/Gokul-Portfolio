@@ -13,6 +13,8 @@ export type PortfolioMedia = {
   width: number;
   height: number;
   alt: string;
+  /** Optional caption shown under the clip on the project page. */
+  caption?: string;
   /** CSS object-position, only used with crop: 'cover'. */
   focalPoint?: string;
   layoutHint?: LayoutHint;
@@ -35,6 +37,8 @@ export type Project = {
   description?: string;
   cover: PortfolioMedia;
   media: PortfolioMedia[];
+  /** Work-in-progress clips. Shown only inside the project page, never on the home page. */
+  behindTheScenes?: PortfolioMedia[];
   featured?: boolean;
   /** Marks sample content so it is visibly labelled until replaced. */
   placeholder?: boolean;

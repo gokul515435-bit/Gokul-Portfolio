@@ -16,17 +16,18 @@ export type TileProps = {
   subtitle?: string;
   placeholder?: boolean;
   priority?: boolean;
+  autoInView?: boolean;
 };
 
-export function MediaTile({ id, media, frame, href, title, subtitle, placeholder, priority }: TileProps) {
+export function MediaTile({ id, media, frame, href, title, subtitle, placeholder, priority, autoInView }: TileProps) {
   const { activeId, start, stop, motionOn } = usePreview();
   const canHover = useCanHover();
   const reduced = usePrefersReducedMotion();
   const saveData = useSaveData();
-  const hoverPlays = motionOn && canHover && !reduced && !saveData;
+  const hoverPlays = motionOn && canHover && !autoInView && !reduced && !saveData;
   // Touch screens have no hover: previews play by themselves while the tile is on screen
   // (muted, looping). Off when the motion switch is off, with reduced motion, or data saver.
-  const autoPlays = motionOn && !canHover && !reduced && !saveData;
+  const autoPlays = motionOn && (!canHover || autoInView) && !reduced && !saveData;
 
   const isVideo = media.type === 'video' && !!(media.preview || media.src);
   const [inView, setInView] = useState(false);

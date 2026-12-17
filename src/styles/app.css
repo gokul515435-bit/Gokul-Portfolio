@@ -972,3 +972,11 @@ video {
   inset: 0;
   z-index: 45; /* above the page and pinned tags, below the header */
 }
+
+/* ── Behind the scenes (project page only) ───────────────────────────── */
+.block--bts {
+  margin-top: 64px;
+}
+.block--bts .wgrid {
+  row-gap: 32px;
+}
