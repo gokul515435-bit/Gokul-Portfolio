@@ -150,3 +150,7 @@ These values were measured on omse.co/work at 375, 1024 and 1440px:
 - **Filter tags:** 40px tall with a 12px radius.
 
 Not verified: animations, hover effects and how omse loads its media.
+
+## Shots and behind the scenes inside a project
+
+Both show only on the project's own page. In `src/data/projects.ts`, add `shots: [shot(slug, 1, caption, alt), …]` and `behindTheScenes: [bts(slug, 1, caption, alt), …]` to the project. The files are `public/media/<slug>/shot-<n>.mp4` + `.jpg` and `bts-<n>.mp4` + `.jpg` (silent, 720 px wide for vertical clips). For vertical BTS clips, add `1080, 1920` at the end of `bts(…)`.

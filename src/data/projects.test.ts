@@ -20,7 +20,7 @@ describe('project data', () => {
   });
   for (const p of projects) {
     it(`${p.slug}: media are valid and present on disk`, () => {
-      for (const m of [p.cover, ...p.media]) {
+      for (const m of [p.cover, ...p.media, ...(p.shots ?? []), ...(p.behindTheScenes ?? [])]) {
         expect(m.width).toBeGreaterThan(0);
         expect(m.height).toBeGreaterThan(0);
         expect(m.alt.trim().length).toBeGreaterThan(3);

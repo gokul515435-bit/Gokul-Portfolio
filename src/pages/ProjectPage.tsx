@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getProject, projects, toCategorySlug } from '../data/projects';
 import { site } from '../data/site';
+import { ShotGrid } from '../components/ShotGrid';
 import { WorkGrid } from '../components/WorkGrid';
 import { useDocumentTitle } from '../lib/hooks';
 import { NotFound } from './NotFound';
@@ -95,16 +96,29 @@ export function ProjectPage() {
           </section>
         )}
 
+        {!!project.shots?.length && (
+          <section className="block block--bts" aria-labelledby="shots-title">
+            <h2 className="label" id="shots-title">
+              Shots
+            </h2>
+            <ShotGrid shots={project.shots} label={`${project.title} shots`} />
+          </section>
+        )}
+
         {!!project.behindTheScenes?.length && (
           <section className="block block--bts" aria-labelledby="bts-title">
             <h2 className="label" id="bts-title">
               Behind the scenes
             </h2>
-            <WorkGrid
-              fullFrom={1.1}
-              entries={project.behindTheScenes.map((m) => ({ id: m.id, media: m, title: m.caption, autoInView: true }))}
-              label={`${project.title} behind the scenes`}
-            />
+            {project.behindTheScenes.every((m) => m.height > m.width) ? (
+              <ShotGrid shots={project.behindTheScenes} label={`${project.title} behind the scenes`} large />
+            ) : (
+              <WorkGrid
+                fullFrom={1.1}
+                entries={project.behindTheScenes.map((m) => ({ id: m.id, media: m, title: m.caption, autoInView: true }))}
+                label={`${project.title} behind the scenes`}
+              />
+            )}
           </section>
         )}
 

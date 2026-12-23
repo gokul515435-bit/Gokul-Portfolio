@@ -980,3 +980,27 @@ video {
 .block--bts .wgrid {
   row-gap: 32px;
 }
+
+/* ── Shots: vertical clips side by side (project page only) ──────────── */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px var(--gutter);
+}
+.shots .tile__title {
+  flex: 1;
+  max-width: none;
+  font-size: 20px;
+}
+@media (max-width: 767px) {
+  .shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+  .shots--large {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shots:not(.shots--large) .tile__title {
+    font-size: 16px;
+  }
+}

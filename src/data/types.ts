@@ -37,6 +37,8 @@ export type Project = {
   description?: string;
   cover: PortfolioMedia;
   media: PortfolioMedia[];
+  /** The film cut into its separate scenes. Shown only inside the project page. */
+  shots?: PortfolioMedia[];
   /** Work-in-progress clips. Shown only inside the project page, never on the home page. */
   behindTheScenes?: PortfolioMedia[];
   featured?: boolean;

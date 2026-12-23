@@ -19,9 +19,15 @@ const FILM_BASE = (import.meta.env.VITE_FILM_BASE as string | undefined)?.replac
 const FILM = (slug: string) => `${FILM_BASE}/${slug}/full.mp4`;
 
 /** Silent behind-the-scenes loop: /public/media/<slug>/bts-<n>.mp4 + bts-<n>.jpg */
-function bts(slug: string, n: number, caption: string, alt: string): PortfolioMedia {
+function bts(slug: string, n: number, caption: string, alt: string, width = 1920, height = 1080): PortfolioMedia {
   const src = M(slug, `bts-${n}.mp4`);
-  return { id: `${slug}-bts-${n}`, type: 'video', src, preview: src, poster: M(slug, `bts-${n}.jpg`), width: 1920, height: 1080, caption, alt };
+  return { id: `${slug}-bts-${n}`, type: 'video', src, preview: src, poster: M(slug, `bts-${n}.jpg`), width, height, caption, alt };
+}
+
+/** One scene of a film as a silent loop: /public/media/<slug>/shot-<n>.mp4 + shot-<n>.jpg */
+function shot(slug: string, n: number, caption: string, alt: string, width = 1080, height = 1920): PortfolioMedia {
+  const src = M(slug, `shot-${n}.mp4`);
+  return { id: `${slug}-shot-${n}`, type: 'video', src, preview: src, poster: M(slug, `shot-${n}.jpg`), width, height, caption, alt };
 }
 
 function project(
@@ -83,6 +89,19 @@ export const projects: Project[] = [
   project(2, 'singing', 'Singing', 'What does your city sound like without birds?', ['Explainer'], 1080, 1920, true, {
     description: 'A vertical film about the birdsong our cities are losing. Halftone birds, city cut-outs and rough hand-drawn lettering slide across blocks of bright colour, moving from song to traffic and ending on one small thing anyone can do: leave some water out.',
     deliverables: ['Vertical film (9:16)', '0:36'],
+    shots: [
+      shot('singing', 1, 'Without birds?', 'A pink cube unfolds into a collage of a parakeet and city buildings on yellow, with the words What does your city sound like without BIRDS?'),
+      shot('singing', 2, 'Always singing', 'A strip of bird and city cut-outs slides across purple, with the words Someone is always SINGING'),
+      shot('singing', 3, 'Year by year, quieter', 'Feathers fall over bands of bird cut-outs while the word QUIETER thins out'),
+      shot('singing', 4, 'Just traffic', 'City blocks rise against red under a single outlined bird, with the words And then, just TRAFFIC'),
+      shot('singing', 5, 'Lift your mood', 'Three birds grow from a line drawing to a halftone sparrow on pink, with the words Hearing a bird can LIFT your mood for hours'),
+      shot('singing', 6, 'Leave some water out', 'A sparrow stands over water on green, with the words So leave some WATER out. Keep the music playing'),
+    ],
+    behindTheScenes: [
+      bts('singing', 1, 'Turning the cubes', 'Working view of the opening collage, with 3D axes and wireframes on every turning cube', 1080, 1920),
+      bts('singing', 2, 'Feathers and lettering', 'Working view of the QUIETER scene, with layer outlines around each letter, feather and bird strip', 1080, 1920),
+      bts('singing', 3, 'Folding the sparrow', 'Working view of the closing scene, with the wireframes of the panels folding around the sparrow', 1080, 1920),
+    ],
   }),
   project(17, 'ai-episode-1', 'Air India — Episode 1', 'Why happy customers come back', ['Explainer'], 1920, 1080, true, {
     description: 'The first film in an animated explainer series on customer experience at Air India. A friendly host introduces Net Promoter Score and why every touchpoint, from booking to baggage, shapes loyalty.',
