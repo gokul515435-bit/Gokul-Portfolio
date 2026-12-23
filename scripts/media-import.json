@@ -505,5 +505,18 @@
     "audio": true,
     "source": "video",
     "duplicates": []
+  },
+  {
+    "slug": "singing",
+    "name": "Singing_Deliver.mp4",
+    "categories": [
+      "Explainer"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "duration": 36.1,
+    "audio": true,
+    "source": "video",
+    "duplicates": []
   }
 ]

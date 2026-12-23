@@ -3,10 +3,12 @@
 //
 //   BLOB_READ_WRITE_TOKEN=... node scripts/upload-films.mjs
 // (or put the token in .env.local — `npx vercel env pull .env.local` does that)
-import { put, list } from '@vercel/blob';
-import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { list, createMultipartUpload, uploadPart, completeMultipartUpload } from '@vercel/blob';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+process.env.VERCEL_BLOB_RETRIES ??= '0'; // retries are handled per chunk below
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 for (const f of ['.env.local', '.env.development.local', '.env']) {
@@ -32,6 +34,42 @@ for await (const page of (async function* () {
   } while (cursor);
 })()) for (const b of page) existing.set(b.pathname, b.size);
 
+// Send a film in 8 MB chunks, three at a time. A dropped connection only resends that chunk.
+const PART = 8 * 1024 * 1024;
+async function upload(pathname, data) {
+  const options = {
+    access: 'public',
+    token,
+    contentType: 'video/mp4',
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    cacheControlMaxAge: 60 * 60 * 24 * 365,
+  };
+  const { key, uploadId } = await createMultipartUpload(pathname, options);
+  const count = Math.max(1, Math.ceil(data.length / PART));
+  const parts = new Array(count);
+  let next = 0;
+  const worker = async () => {
+    while (next < count) {
+      const i = next++;
+      const chunk = data.subarray(i * PART, (i + 1) * PART);
+      for (let attempt = 1; ; attempt++) {
+        try {
+          parts[i] = await uploadPart(pathname, chunk, {
+            ...options, key, uploadId, partNumber: i + 1, abortSignal: AbortSignal.timeout(60_000),
+          });
+          break;
+        } catch (e) {
+          if (attempt === 5) throw e;
+          console.log(`  retrying part ${i + 1}/${count} (${e.message})`);
+        }
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  return completeMultipartUpload(pathname, parts, { ...options, key, uploadId });
+}
+
 let base = '';
 for (const slug of films) {
   const file = join(media, slug, 'full.mp4');
@@ -41,15 +79,7 @@ for (const slug of films) {
     console.log(`= ${pathname} already uploaded`);
     continue;
   }
-  const { url } = await put(pathname, createReadStream(file), {
-    access: 'public',
-    token,
-    contentType: 'video/mp4',
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    multipart: size > 50 * 1024 * 1024,
-    cacheControlMaxAge: 60 * 60 * 24 * 365,
-  });
+  const { url } = await upload(pathname, readFileSync(file));
   base = url.slice(0, url.indexOf('/films/') + '/films'.length);
   console.log(`✓ ${pathname}  ${(size / 1048576).toFixed(1)} MB`);
 }
